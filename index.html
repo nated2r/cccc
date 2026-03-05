@@ -3,49 +3,52 @@
 
 <head>
     <meta charset="UTF-8">
+    <!-- 視窗設定：讓手機也能正確縮放 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>華媽咪養美計畫✨</title>
+    <title>✨</title>
     <style>
+        /* ========== 整體頁面樣式 ========== */
         body {
-            font-family: 'Microsoft JhengHei', sans-serif;
-            background-color: #f5e6d0;
-            text-align: center;
+            font-family: 'Microsoft JhengHei', sans-serif;  /* 使用微軟正黑體 */
+            background-color: #f5e6d0;                     /* 米色背景 */
+            text-align: center;                            /* 內容置中 */
             margin: 0;
             padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            position: relative;
-            overflow-x: hidden;
+            display: flex;                                 /* 彈性排版 */
+            flex-direction: column;                        /* 垂直排列 */
+            align-items: center;                           /* 子元素水平置中 */
+            min-height: 100vh;                             /* 至少佔滿整個視窗高度 */
+            position: relative;                            /* 作為定位參考 */
+            overflow-x: hidden;                            /* 隱藏橫向捲軸 */
         }
 
-        /* 橘貓花紋背景 */
+        /* 橘貓花紋背景：用偽元素蓋一層半透明橘貓圖當底 */
         body::before {
             content: '';
-            position: fixed;
+            position: fixed;                               /* 固定，不隨捲動 */
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             background-image: url('https://live.staticflickr.com/65535/55129956636_2b403f0d19_b.jpg');
-            background-size: 380px 380px;
-            background-repeat: repeat;
-            opacity: 0.35;
-            pointer-events: none;
-            z-index: 0;
+            background-size: 380px 380px;                  /* 每塊圖片的尺寸 */
+            background-repeat: repeat;                     /* 重複鋪滿 */
+            opacity: 0.35;                                 /* 半透明 */
+            pointer-events: none;                          /* 不擋住點擊 */
+            z-index: 0;                                    /* 在最底層 */
         }
 
-        /* 浮動橘貓裝飾 */
+        /* 浮動橘貓裝飾：頁面四周的貓咪/腳印等圖示 */
         .cat-float {
             position: fixed;
-            pointer-events: none;
+            pointer-events: none;                          /* 不影響點擊 */
             z-index: 0;
-            animation: floatCat 6s ease-in-out infinite;
+            animation: floatCat 6s ease-in-out infinite;   /* 上下浮動動畫 */
             opacity: 0.7;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));  /* 陰影 */
         }
 
+        /* 第 1 個浮動裝飾：左上 */
         .cat-float:nth-child(1) {
             top: 4%;
             left: 3%;
@@ -53,6 +56,7 @@
             font-size: 38px;
         }
 
+        /* 第 2 個：右側偏上 */
         .cat-float:nth-child(2) {
             top: 18%;
             right: 4%;
@@ -60,6 +64,7 @@
             font-size: 28px;
         }
 
+        /* 第 3 個：左側中間 */
         .cat-float:nth-child(3) {
             top: 42%;
             left: 2%;
@@ -67,6 +72,7 @@
             font-size: 32px;
         }
 
+        /* 第 4 個：右側偏下 */
         .cat-float:nth-child(4) {
             top: 62%;
             right: 3%;
@@ -74,6 +80,7 @@
             font-size: 26px;
         }
 
+        /* 第 5 個：左下 */
         .cat-float:nth-child(5) {
             top: 80%;
             left: 5%;
@@ -81,6 +88,7 @@
             font-size: 36px;
         }
 
+        /* 第 6 個：右下 */
         .cat-float:nth-child(6) {
             top: 90%;
             right: 5%;
@@ -88,6 +96,7 @@
             font-size: 30px;
         }
 
+        /* 第 7 個：最右側上 */
         .cat-float:nth-child(7) {
             top: 28%;
             left: 91%;
@@ -95,6 +104,7 @@
             font-size: 24px;
         }
 
+        /* 第 8 個：最右側下 */
         .cat-float:nth-child(8) {
             top: 55%;
             left: 89%;
@@ -102,30 +112,30 @@
             font-size: 28px;
         }
 
+        /* 浮動動畫：上下移動 + 輕微旋轉 */
         @keyframes floatCat {
-
-            0%,
-            100% {
+            0%, 100% {
                 transform: translateY(0px) rotate(-6deg);
             }
-
             50% {
                 transform: translateY(-16px) rotate(6deg);
             }
         }
 
-        /* 讓內容顯示在貓咪上方 */
-        body>*:not(.cat-float) {
+        /* 讓主要內容顯示在貓咪裝飾上方 */
+        body > *:not(.cat-float) {
             position: relative;
             z-index: 1;
         }
 
+        /* 標題樣式 */
         h1 {
-            color: #d63031;
+            color: #d63031;                                /* 紅色 */
             margin-bottom: 5px;
             font-size: 28px;
         }
 
+        /* 一般段落 */
         p {
             color: #555;
             font-size: 14px;
@@ -133,6 +143,7 @@
             line-height: 1.5;
         }
 
+        /* VIP 標籤：金色圓角標籤 */
         .vip-tag {
             background-color: #FFD700;
             color: #d63031;
@@ -143,23 +154,17 @@
             margin: 5px 0 10px 0;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
             display: inline-block;
-            animation: pulse 2s infinite;
+            animation: pulse 2s infinite;                    /* 脈衝放大動畫 */
         }
 
+        /* 脈衝動畫：輕微放大再縮回 */
         @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.05);
-            }
-
-            100% {
-                transform: scale(1);
-            }
+            0%   { transform: scale(1); }
+            50%  { transform: scale(1.05); }
+            100% { transform: scale(1); }
         }
 
+        /* 進度區塊：顯示目前轉了幾次 */
         .progress-box {
             background-color: #fff0f0;
             border: 2px dashed #d63031;
@@ -171,6 +176,7 @@
             font-size: 18px;
         }
 
+        /* 輸入區外框 */
         .input-group {
             margin: 5px 0 15px 0;
             background: white;
@@ -179,6 +185,7 @@
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
 
+        /* 暱稱輸入框 */
         input[type="text"] {
             padding: 10px;
             font-size: 16px;
@@ -189,6 +196,7 @@
             width: 200px;
         }
 
+        /* 轉盤外層容器 */
         .wheel-container {
             position: relative;
             width: 320px;
@@ -196,15 +204,17 @@
             margin: 5px auto;
         }
 
+        /* 轉盤畫布樣式 */
         canvas {
             width: 100%;
             height: 100%;
-            border-radius: 50%;
+            border-radius: 50%;                             /* 圓形 */
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
             border: 5px solid #fff;
-            transition: transform 4s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.83, 0.67);  /* 旋轉過渡效果 */
         }
 
+        /* 轉盤頂端指針（三角形） */
         .pointer {
             position: absolute;
             top: -20px;
@@ -218,6 +228,7 @@
             z-index: 10;
         }
 
+        /* 抽獎按鈕 */
         #spinBtn {
             background-color: #d63031;
             color: white;
@@ -230,11 +241,13 @@
             margin-top: 20px;
         }
 
+        /* 按鈕禁用時樣式 */
         #spinBtn:disabled {
             background-color: #ccc;
             cursor: not-allowed;
         }
 
+        /* 中獎彈窗：全螢幕遮罩 */
         #resultModal {
             display: none;
             position: fixed;
@@ -248,6 +261,7 @@
             z-index: 999;
         }
 
+        /* 彈窗內容區塊 */
         .modal-content {
             background: white;
             padding: 30px;
@@ -270,6 +284,7 @@
             border-radius: 10px;
         }
 
+        /* 獎品名稱區塊 */
         .prize-name {
             font-size: 22px;
             color: #d63031;
@@ -281,6 +296,7 @@
             width: 100%;
         }
 
+        /* 使用者稱呼（恭喜中獎） */
         .user-greeting {
             font-size: 18px;
             color: #333;
@@ -288,6 +304,7 @@
             margin-bottom: 5px;
         }
 
+        /* LINE 分享按鈕（綠色） */
         .line-btn {
             background-color: #06C755;
             color: white;
@@ -304,6 +321,7 @@
             display: inline-block;
         }
 
+        /* 關閉按鈕 */
         .close-btn {
             background: transparent;
             color: #888;
@@ -318,7 +336,7 @@
 
 <body>
 
-    <!-- 橘貓背景裝飾 -->
+    <!-- 橘貓背景裝飾：8 個浮動 emoji -->
     <div class="cat-float">🐱</div>
     <div class="cat-float">🐾</div>
     <div class="cat-float">🐈</div>
@@ -328,28 +346,37 @@
     <div class="cat-float">🐾</div>
     <div class="cat-float">🐈</div>
 
-    <h1>✨ 華媽咪養美計畫 ✨</h1>
+    <!-- 主標題 -->
+    <h1>✨ 安安 ✨</h1>
+    <!-- VIP 活動標語 -->
     <div class="vip-tag">天天轉，天天拿好禮</div>
 
+    <!-- 活動說明 -->
     <p>限時3天轉盤活動<br>完成任務可依照禮物兌換</p>
 
+    <!-- 目前進度：已轉次數 / 3 -->
     <div class="progress-box">
         目前的進度：<span id="currentCount">0</span> / 3
     </div>
 
+    <!-- 暱稱輸入區 -->
     <div class="input-group">
         <p style="margin:0 0 5px 0;">請輸入您的暱稱：</p>
-        <input type="text" id="playerName" placeholder="例如：小美" maxlength="10">
+        <input type="text" id="playerName" placeholder="例如：黏黏媽-安安" maxlength="10">
     </div>
 
+    <!-- 轉盤區：指針 + Canvas 畫布 -->
     <div class="wheel-container">
         <div class="pointer"></div>
         <canvas id="wheel" width="500" height="500"></canvas>
     </div>
 
+    <!-- 抽獎按鈕 -->
     <button id="spinBtn" onclick="spinWheel()">點我抽獎</button>
+    <!-- 活動日期 -->
     <p style="font-size:12px; color:#888; margin-top:20px;">活動期間：3/6 - 3/8</p>
 
+    <!-- 中獎結果彈窗 -->
     <div id="resultModal">
         <div class="modal-content">
             <div id="modalTitle" class="user-greeting"></div>
@@ -363,6 +390,8 @@
     </div>
 
     <script>
+        // ========== 獎品設定 ==========
+        // 每個獎品：顯示文字、扇形顏色、獎品圖片網址
         const prizeConfig = [
             {
                 text: "愛比堤體驗組",
@@ -381,8 +410,9 @@
             }
         ];
 
+        // ========== DOM 元素引用 ==========
         const canvas = document.getElementById('wheel');
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d');           // 2D 繪圖 context
         const spinBtn = document.getElementById('spinBtn');
         const modal = document.getElementById('resultModal');
         const prizeResult = document.getElementById('prizeResult');
@@ -393,35 +423,41 @@
         const lineShareBtn = document.getElementById('lineShareBtn');
         const currentCountSpan = document.getElementById('currentCount');
 
-        let startAngle = 0;
-        const arc = Math.PI * 2 / prizeConfig.length;
-        let currentRotation = 0;
-        let currentPrize = "";
-        let currentPrizeImg = "";
-        let currentTimeCode = "";
+        // ========== 轉盤旋轉相關變數 ==========
+        let startAngle = 0;                            // 起始繪圖角度
+        const arc = Math.PI * 2 / prizeConfig.length;  // 每個扇形的弧度（一整圈 / 獎品數）
+        let currentRotation = 0;                       // 目前累積的旋轉角度（度）
+        let currentPrize = "";                          // 本次抽中的獎品名稱
+        let currentPrizeImg = "";                       // 本次抽中的獎品圖片網址
+        let currentTimeCode = "";                       // 要傳給 LINE 的日期+獎品+暱稱文字
 
+        // ========== 從 localStorage 讀取已玩次數並顯示 ==========
         let totalPlays = parseInt(localStorage.getItem('huaBeauty_Count_V3')) || 0;
         currentCountSpan.innerText = totalPlays;
 
-        // 畫出乾淨的純文字轉盤
+        /**
+         * 畫出轉盤：依獎品數量畫出扇形，並在每個扇形上寫獎品名稱
+         */
         function drawWheel() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);  // 先清空畫布
 
             for (let i = 0; i < prizeConfig.length; i++) {
-                const angle = startAngle + i * arc;
+                const angle = startAngle + i * arc;     // 此扇形的起始角度
 
+                // 畫扇形（填色）
                 ctx.fillStyle = prizeConfig[i].color;
                 ctx.beginPath();
-                ctx.arc(250, 250, 250, angle, angle + arc, false);
+                ctx.arc(250, 250, 250, angle, angle + arc, false);  // 圓心 (250,250)，半徑 250
                 ctx.lineTo(250, 250);
                 ctx.fill();
 
+                // 在扇形中央寫文字
                 ctx.save();
                 ctx.fillStyle = "black";
-                let fontSize = prizeConfig[i].text.length > 7 ? 16 : 22;
+                let fontSize = prizeConfig[i].text.length > 7 ? 16 : 22;  // 字太長就縮小
                 ctx.font = "bold " + fontSize + "px Microsoft JhengHei";
 
-                // 文字置中排版
+                // 把座標移到扇形中心，並旋轉讓文字沿圓弧方向
                 ctx.translate(250 + Math.cos(angle + arc / 2) * 160, 250 + Math.sin(angle + arc / 2) * 160);
                 ctx.rotate(angle + arc / 2 + Math.PI / 2);
                 ctx.fillText(prizeConfig[i].text, -ctx.measureText(prizeConfig[i].text).width / 2, 0);
@@ -429,8 +465,12 @@
                 ctx.restore();
             }
         }
-        drawWheel();
+        drawWheel();  // 頁面載入時先畫一次
 
+        /**
+         * 檢查今日是否已玩過（一天限玩一次）
+         * @returns {boolean} 若今天已玩過會停用並回傳 false，否則回傳 true
+         */
         function checkDailyLimit() {
             const lastPlayed = localStorage.getItem('huaBeauty_Date_V3');
             const today = new Date().toLocaleDateString();
@@ -441,6 +481,10 @@
             return true;
         }
 
+        /**
+         * 停用遊戲：按鈕改文字與樣式，並禁用輸入
+         * @param {string} msg - 按鈕上要顯示的訊息
+         */
         function disableGame(msg) {
             spinBtn.disabled = true;
             spinBtn.innerText = msg;
@@ -448,26 +492,32 @@
             nameInput.disabled = true;
         }
 
-        checkDailyLimit();
+        checkDailyLimit();  // 一進入頁面就檢查今日是否已玩
 
+        /**
+         * 點擊「點我抽獎」時執行：驗證暱稱、旋轉轉盤、決定獎品、更新次數、顯示彈窗
+         */
         function spinWheel() {
             const playerName = nameInput.value.trim();
             if (playerName === "") { alert("❌ 請輸入暱稱喔！"); return; }
             if (!checkDailyLimit()) return;
 
-            spinBtn.disabled = true;
+            spinBtn.disabled = true;  // 防止連點
 
+            // 隨機多轉 5～9 圈（每圈 360 度），再對齊到某一個扇形
             const extraSpins = Math.floor(Math.random() * 5 + 5) * 360;
-            const randomSlice = Math.floor(Math.random() * prizeConfig.length);
+            const randomSlice = Math.floor(Math.random() * prizeConfig.length);  // 隨機選一個獎品索引
             const sliceDegree = 360 / prizeConfig.length;
             const targetDegree = extraSpins + (360 - (randomSlice * sliceDegree + sliceDegree / 2));
 
             const totalDegree = currentRotation + targetDegree;
-            currentRotation = totalDegree % 360;
+            currentRotation = totalDegree % 360;  // 記住目前角度供下次旋轉累加
 
+            // 套用 CSS 旋轉動畫（4 秒）
             canvas.style.transition = "transform 4s cubic-bezier(0.17, 0.67, 0.83, 0.67)";
             canvas.style.transform = `rotate(${totalDegree}deg)`;
 
+            // 動畫結束後：寫入獎品、更新次數、顯示彈窗
             setTimeout(() => {
                 currentPrize = prizeConfig[randomSlice].text;
                 currentPrizeImg = prizeConfig[randomSlice].imgUrl;
@@ -489,12 +539,16 @@
 
                 modal.style.display = "flex";
 
+                // 若已達 3 次，永久停用
                 if (totalPlays >= 3) {
                     disableGame("已達本次活動上限");
                 }
-            }, 4200);
+            }, 4200);  // 比 4 秒動畫稍長一點再彈出
         }
 
+        /**
+         * 關閉中獎彈窗；若按鈕沒被禁用則恢復可再抽（理論上每日限一次所以通常已禁用）
+         */
         function closeModal() {
             modal.style.display = "none";
             if (!spinBtn.disabled) {
@@ -502,6 +556,9 @@
             }
         }
 
+        /**
+         * 用 LINE 分享中獎結果：開啟 LINE 傳訊，內容為 currentTimeCode（日期、獎品、暱稱）
+         */
         function shareToLine() {
             const msg = encodeURIComponent(currentTimeCode);
             window.open(`https://line.me/R/msg/text/?${msg}`, '_blank');
